@@ -8,7 +8,7 @@
 		<meta name="description" content="{{ env('APP_SERVERNAME', '') }}">
 
 		<meta property="og:title" content="{{ env('APP_SERVERNAME', '') }}">
-		<meta property="og:description" content="{{ strip_tags(env('APP_SERVERTOPIC', '')) }}">
+		<meta property="og:description" content="{{ strip_tags(BBCode::transform(env('APP_SERVERTOPIC', ''))) }}">
 		<meta property="og:url" content="{{ url($_SERVER['REQUEST_URI']) }}">
 		<meta property="og:image" content="{{ asset('img/preview.png') }}">
 		
