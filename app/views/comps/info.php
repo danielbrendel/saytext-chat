@@ -1,1 +1,1 @@
-<div class="saytext-chat-info">&copy; 2026 - {{ date('Y') }} by {{ env('APP_AUTHOR') }}</div>
+<div class="saytext-chat-info">&copy; 2026 - {{ date('Y') }} by <a href="javascript:void(0);" onclick="location.href = 'mailto:{{ env('APP_CONTACT') }}'; window.playAudio('click.wav');" onmouseover="window.playAudio('hover.wav');">{{ env('APP_AUTHOR') }}</a></div>

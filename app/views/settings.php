@@ -13,17 +13,15 @@
                 </div>
 
                 <div class="saytext-chat-index-settings-item saytext-chat-index-settings-item-margin">
-                    <input type="checkbox" id="chkTimestamps" onchange="localStorage.setItem('cl_timestamps', Number(this.checked));"/>
+                    <input type="checkbox" id="chkTimestamps" onchange="localStorage.setItem('cl_timestamps', Number(this.checked)); window.playAudio('click.wav');" onmouseover="window.playAudio('hover.wav');"/>
                     <label for="chkTimestamps">Enable timestamps</label>
                 </div>
 
                 <div class="saytext-chat-index-settings-item">
-                    <input type="checkbox" id="chkSound" onchange="localStorage.setItem('s_enable', Number(this.checked));"/>
+                    <input type="checkbox" id="chkSound" onchange="localStorage.setItem('s_enable', Number(this.checked)); window.playAudio('click.wav');" onmouseover="window.playAudio('hover.wav');"/>
                     <label for="chkSound">Enable sound</label>
                 </div>
             </div>
-
-            
 
             @include('comps/_all.php')
 		</div>

@@ -344,6 +344,13 @@ body {
         width: 64%;
         margin-top: 20px;
     }
+    @media screen and (max-width: 435px) {
+        width: 95%;
+        height: 279px;
+        right: unset;
+        margin-top: 22px;
+        border-radius: unset;
+    }
 }
 
 .saytext-chat-index-settings {
@@ -355,6 +362,9 @@ body {
     top: 25%;
     @media screen and (max-width: 1024px) and (max-height: 768px) {
         top: 17%;
+    }
+    @media screen and (max-width: 435px) {
+        top: 12%;
     }
 }
 
@@ -386,6 +396,9 @@ body {
         top: 17%;
         width: 105%;
     }
+    @media screen and (max-width: 435px) {
+        top: 15%;
+    }
 }
 
 .saytext-chat-connect-serverhost input {
@@ -412,6 +425,15 @@ body {
     position: relative;
     font-family: "Courier Prime", "Courier New", monospace;
     margin-top: 35px;
+    @media screen and (max-width: 435px) {
+        margin-top: 25px;
+    }
+}
+
+.saytext-chat-menu-item:last-child {
+    @media screen and (max-width: 435px) {
+        margin-bottom: 30px;
+    }
 }
 
 .saytext-chat-menu-item a {
@@ -427,6 +449,13 @@ body {
     padding-left: 50px;
     padding-right: 50px;
     padding-bottom: 10px;
+    @media screen and (max-width: 435px) {
+        font-size: 15px;
+        padding-top: 5px;
+        padding-left: 50px;
+        padding-right: 50px;
+        padding-bottom: 5px;
+    }
 }
 
 .saytext-chat-menu-item a:hover {
@@ -441,6 +470,26 @@ body {
     bottom: 10px;
     color: #ffde4c;
     font-family: "Courier Prime", "Courier New", monospace;
+    @media screen and (max-width: 435px) {
+        width: 100%;
+        right: unset;
+        bottom: 0;
+        text-align: center;
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.35);
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+}
+
+.saytext-chat-info a {
+    color: #ffde4c;
+    text-decoration: none;
+}
+
+.saytext-chat-info a:hover {
+    color: #ffde4c;
+    text-decoration: underline;
 }
 
 .saytext-chat-server-list {
@@ -455,6 +504,13 @@ body {
     font-family: "Courier Prime", "Courier New", monospace;
     @media screen and (max-width: 1024px) and (max-height: 768px) {
         margin-top: 20px;
+    }
+    @media screen and (max-width: 435px) {
+        height: 45%;
+        margin-top: 10px;
+        background-color: rgba(0, 0, 0, 0.5);
+        box-shadow: 0 8px 10px -7px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgb(35, 35, 35);
     }
 }
 

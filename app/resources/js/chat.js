@@ -607,7 +607,7 @@ window.bindActionItemSounds = function() {
 };
 
 window.checkValidAudioWord = function(text) {
-  return /^[a-zA-Z]+$/.test(text);
+  return /^[a-zA-Z0-9]+$/.test(text);
 };
 
 document.addEventListener('DOMContentLoaded', function() {

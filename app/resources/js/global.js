@@ -50,11 +50,14 @@ window.ajaxRequest = function(method, url, data = {}, successfunc = function(dat
 };
 
 window.playAudio = function(soundfile) {
-    if (!window.soundEnable) {
+    const soundEnable = parseInt(localStorage.getItem('s_enable'));
+    if (!soundEnable) {
         return;
     }
 
-    let audio = new Audio(window.chatServerHost + '/snd/' + soundfile);
+    const baseUrl = window.chatServerHost || window.location.origin;
+
+    let audio = new Audio(baseUrl + '/snd/' + soundfile);
     audio.onloadeddata = function() {
         audio.play();
     };

@@ -20,7 +20,7 @@ window.fetchServerList = function(target) {
 
 window.renderServerItem = function(elem) {
     let html = `
-        <a href="javascript:void(0);" onclick="location.href = window.location.origin + '/chat?host=` + elem.host + `';">
+        <a href="javascript:void(0);" onclick="window.playAudio('click.wav'); setTimeout(function() { location.href = window.location.origin + '/chat?host=` + elem.host + `'; }, 500);" onmouseover="window.playAudio('hover.wav');">
             <div class="saytext-chat-server-item" style="background-image: url('` + elem.sv_preview + `');">
                 <div class="saytext-chat-server-item-count">` + elem.users.split(',').length + ` chatters</div>
 
