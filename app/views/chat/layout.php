@@ -47,6 +47,7 @@
 				window.chatOnlineDelay = {{ env('APP_DELAY_ONLINE', 10000) }};
 				window.speakBetweenDelay = {{ env('APP_SPEAK_DELAY', 100) }};
 				window.chatMaxBackgrounds = {{ $max_backgrounds ?? 1 }};
+				window.enableScripting = {{ ((env('APP_ENABLESCRIPTING', false)) ? 'true' : 'false') }}
 
 				@if (!empty($username))
 				localStorage.setItem('cl_name', '{{ $username }}');

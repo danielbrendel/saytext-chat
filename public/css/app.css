@@ -148,6 +148,7 @@ body {
   border: 1px solid #7c8c70;
   color: #ffd000;
   font-family: "Courier Prime", "Courier New", monospace;
+  text-shadow: rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 2px;
   font-size: 17px;
   outline: none;
   box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.6);
@@ -179,6 +180,7 @@ body {
   overflow-x: hidden;
   overflow-y: auto;
   font-family: "Courier Prime", "Courier New", monospace;
+  text-shadow: rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 2px;
 }
 
 .saytext-chat-content div {
@@ -208,9 +210,8 @@ body {
 }
 
 .chat-style-highlight {
-  font-weight: bold;
   font-style: italic;
-  background-color: rgba(105, 105, 59, 0.8);
+  background-color: rgba(105, 105, 45, 0.55);
   border-radius: 2px;
 }
 
@@ -322,7 +323,7 @@ body {
   width: 275px;
   height: 200px;
   padding: 10px;
-  background-color: rgba(62, 70, 55, 0.55);
+  background-color: rgba(62, 70, 55, 0.8);
   box-shadow: 2px 2px 2px 0 rgba(0, 0, 0, 0.5);
   border-radius: 5px;
   border: 1px solid #7c8c70;
@@ -333,6 +334,31 @@ body {
   position: relative;
   display: inline-block;
   padding: 5px;
+}
+
+.saytext-chat-script-editor {
+  position: absolute;
+  display: none;
+  right: 10px;
+  bottom: 100px;
+  width: 275px;
+  height: 200px;
+  padding: 10px;
+  background-color: rgba(62, 70, 55, 0.8);
+  box-shadow: 2px 2px 2px 0 rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  border: 1px solid #7c8c70;
+  overflow: hidden;
+}
+
+.saytext-chat-script-editor textarea {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: #ffd000;
+  border: unset;
+  overflow-x: hidden;
 }
 
 .saytext-chat-index-header {

@@ -77,3 +77,12 @@ window.bb2html = function(input) {
         return result.replace(rule.search, rule.replace);
     }, input);
 };
+
+window.sleep = function(duration) {
+    let startDate = Date.now();
+    let currentDate = Date.now();
+
+    while (startDate + duration > currentDate) {
+        currentDate = Date.now();
+    }
+};

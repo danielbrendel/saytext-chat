@@ -4,6 +4,7 @@
 
 import './../sass/app.scss';
 import './../js/global.js';
+import './../js/parser.js';
 
 window.chatSessionToken = null;
 
@@ -178,9 +179,9 @@ window.addChatMessage = function(user, message, team, style) {
     if (highlight) msg.classList.add('chat-style-highlight');
     if (message.content.indexOf('/me ') === 0) {
         msg.classList.add('chat-style-acting');
-        msg.innerHTML= ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ' ' + window.replaceSmileyCodes(message.content.substr(4));
+        msg.innerHTML= ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ' ' + window.replaceSmileyCodes(window.bb2html(message.content.substr(4)));
     } else {
-        msg.innerHTML= ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ': ' + window.replaceSmileyCodes(message.content);
+        msg.innerHTML= ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ': ' + window.replaceSmileyCodes(window.bb2html(message.content));
     }
     chat.appendChild(msg);
 
@@ -442,9 +443,17 @@ window.appendSmileyCode = function(token) {
 
 window.localCommand = function(expression) {
     if (expression.indexOf('/') === 0) {
-        expression = expression.substr(1);
+        expression = expression.substr(1).trim();
         
-        if (expression === 'switchbg') {
+        if (expression.indexOf('echo ') === 0) {
+             window.addNoticeMessage(expression.substr(expression.indexOf(' ') + 1));
+
+            return true;
+        } else if (expression.indexOf('say ') === 0) {
+            window.netChatMessage(window.currentUsername ?? localStorage.getItem('cl_name'), window.currentTeam ?? localStorage.getItem('cl_team'), expression.substr(expression.indexOf(' ') + 1));
+
+            return true;
+        } else if (expression === 'switchbg') {
             window.switchBackground();
 
             window.addNoticeMessage('Changed background image');
@@ -516,6 +525,18 @@ window.localCommand = function(expression) {
             for (let i = 0; i < window.radioCommands.length; i++) {
                 window.addNoticeMessage(`#${i + 1} [${window.radioCommands[i].audio}] ${window.radioCommands[i].message}`);
             }
+
+            return true;
+        } else if (expression.indexOf('sleep ') === 0) {
+            const duration = parseInt(expression.substr(expression.indexOf(' ') + 1));
+
+            window.sleep(duration);
+
+            return true;
+        } else if (expression.indexOf('audio ') === 0) {
+            const soundFile = expression.substr(expression.indexOf(' ') + 1);
+
+            window.playAudio(soundFile);
 
             return true;
         }
@@ -606,6 +627,63 @@ window.bindActionItemSounds = function() {
     }
 };
 
+window.toggleScriptEditor = function() {
+    const elem = document.querySelector('.saytext-chat-script-editor');
+    if (elem) {
+        if ((elem.style.display === '') || (elem.style.display === 'none')) {
+            elem.style.display = 'inherit';
+            elem.children[0].value = localStorage.getItem('cl_userscripts');
+        } else {
+            elem.style.display = 'none';
+        }
+    }
+};
+
+window.storeUserScripts = function(scripts) {
+    localStorage.setItem('cl_userscripts', scripts);
+    window.initUserScripts(true);
+};
+
+window.initUserScripts = function(reload = false) {
+    if ((typeof window.enableScripting === 'undefined') || (!window.enableScripting)) {
+        return;
+    }
+
+    const scripts = localStorage.getItem('cl_userscripts');
+
+    const scriptCallback = function(cmd, args) {
+        if (cmd.indexOf('/') === 0) {
+            window.localCommand(cmd + ' ' + args.join(' '));
+        } else {
+            let alias = window.findAlias(cmd.trim());
+            if (alias) {
+                window.execScript(alias, scriptCallback);
+            } else {
+                console.error('Unknown command: ' + cmd);
+            }
+        }
+    };
+
+    if (reload) {
+        window.scriptAliases = [];
+        window.scriptBinds = [];
+    }
+
+    window.execScript(scripts, scriptCallback);
+
+    if (!reload) {
+        window.addEventListener('keydown', function(event) {
+            const scriptBind = window.findBind(event.key);
+
+            if (((event.ctrlKey) || (event.metaKey)) && (scriptBind)) {
+                event.preventDefault();
+                
+                window.execScript(scriptBind, scriptCallback);
+            }
+        });
+    }
+};
+
 window.checkValidAudioWord = function(text) {
   return /^[a-zA-Z0-9]+$/.test(text);
 };
@@ -648,8 +726,6 @@ document.addEventListener('DOMContentLoaded', function() {
         tsIcon.src = window.chatServerHost + '/img/icons/timestamps_' + ((window.showTimestamps) ? 'on' : 'off') + '.png';
     }
 
-    window.bindActionItemSounds();
-
     if (window.chatServerInfo.sv_name.length > 0) { window.addNoticeMessage(window.chatServerInfo.sv_name); }
     if (window.chatServerInfo.sv_topic.html.length > 0) { window.addNoticeMessage(window.chatServerInfo.sv_topic.html); }
 
@@ -664,6 +740,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const rndnum = window.random(0, window.welcomeMessages.length - 1);
     window.addNoticeMessage(window.welcomeMessages[rndnum].message);
     window.playAudio(window.welcomeMessages[rndnum].sound);
+
+    window.bindActionItemSounds();
+    window.initUserScripts();
 
     window.fetchTimer = setInterval(function() {
         window.fetchMessages();

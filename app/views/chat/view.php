@@ -23,6 +23,12 @@
 					@endif
 				</div>
 
+				@if (env('APP_ENABLESCRIPTING'))
+				<div class="saytext-chat-script-editor">
+					<textarea onchange="window.storeUserScripts(this.value);"></textarea>
+				</div>
+				@endif
+
 				<div class="saytext-chat-actions">
 					<div class="saytext-chat-options">
 						<div class="saytext-chat-options-item" onclick="window.toggleSmileyPopup();">
@@ -40,6 +46,12 @@
 						<div class="saytext-chat-options-item" onclick="window.localCommand('/sound ' + ((window.soundEnable) ? 'off' : 'on'));">
 							<img id="saytext-chat-option-sound" src="{{ asset('img/icons/sound_on.png') }}" alt="icon"/>
 						</div>
+
+						@if (env('APP_ENABLESCRIPTING'))
+						<div class="saytext-chat-options-item" onclick="window.toggleScriptEditor();">
+							<img id="saytext-chat-option-scripts" src="{{ asset('img/icons/scripts.png') }}" alt="icon"/>
+						</div>
+						@endif
 
 						@if (!env('APP_SERVERONLY', false))
 						<div class="saytext-chat-options-item" onclick="window.removeCookie('chat_session'); location.href = window.location.origin;">

@@ -48,6 +48,7 @@ SayText Chat is a simple self-hostable retro chat app that revives the feeling o
 - View online users
 - Toggle sound
 - Switch backgrounds
+- User scripts
 - API endpoint
 - Serverlist adding
 - Decoupled backend and frontend
@@ -93,6 +94,30 @@ Toggle sound or check sound status
 Toggle timestamps for chat or check timestamps status
 ```shell
 /timestamps on|off|status
+```
+
+7. `/say`
+A command to send a regular chat message
+```shell
+/say Hello world!
+```
+
+8. `/echo`
+A command to print text to the chat window
+```shell
+/echo Hello console!
+```
+
+9. `/sleep`
+Sleeps for the provided amount of milliseconds (synchronously)
+```
+/sleep 2000
+```
+
+10. `/audio`
+Plays a sound file locally
+```
+/audio soundfile.wav
 ```
 
 ## Installation
@@ -157,6 +182,7 @@ This section covers all available app settings with default values.
 | APP_SERVERONLY | If set to true, the app functions as a server host only | false |
 | APP_TOKENFILTERS | Set regular expressions to be added to the filter table (docker only) | "" |
 | APP_ENABLEPWA | Specify whether PWA feature shall be enabled or not | false |
+| APP_ENABLESCRIPTING | Specify whether user scripts shall be enabled or not | false |
 | APP_DEBUG  | Enable or disable app debug mode  | true |
 | APP_UPDATEDEPS  | Set to true if composer packages shall be updated upon container start  | false |
 | APP_TIMEZONE  | Set your prefered time zone  | UTC |
