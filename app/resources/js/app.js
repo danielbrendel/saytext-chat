@@ -15,6 +15,8 @@ window.chatOnlineDelay = 10000;
 window.lastMessageId = null;
 window.speakBetweenDelay = 100;
 
+window.messageHistory = [];
+
 window.welcomeMessages = [
     {
         message: 'Okay, let\'s go!',
@@ -235,13 +237,29 @@ window.chatMessage = function() {
     window.netChatMessage(user, team, msg);
 };
 
+window.validateMessage = function(msg) {
+    for (let i = 0; i < window.messageHistory.length; i++) {
+        const item = window.messageHistory[i];
+
+        if (item.id === msg.id) {
+            return false;
+        }
+    }
+
+    window.messageHistory.push(msg);
+
+    return true;
+};
+
 window.fetchMessages = function() {
     window.ajaxRequest('post', window.location.origin + '/chat/fetch', { from: window.lastMessageId }, function(response) {
         if (response.code == 200) {
             if (response.messages.length > 0) {
                 response.messages.forEach(function(msg) {
                     if (msg.context === 'user') {
-                        window.addChatMessage(msg.username, { content: msg.message, date: msg.date }, msg.team, 'chat-style-' + msg.team);
+                        if (window.validateMessage(msg)) {
+                            window.addChatMessage(msg.username, { content: msg.message, date: msg.date }, msg.team, 'chat-style-' + msg.team);
+                        }
                     } else {
                         window.addNoticeMessage(msg.message);
                     }
