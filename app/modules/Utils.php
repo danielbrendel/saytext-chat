@@ -169,12 +169,11 @@ class Utils {
     }
 
     /**
-     * @param $username
      * @return string
      */
-    public static function generateToken($username)
+    public static function generateToken()
     {
-        return md5($username);
+        return md5(random_bytes(55) . date('Y-m-d H:i:s'));
     }
 
     /**

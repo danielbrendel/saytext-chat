@@ -23,19 +23,69 @@ class Chat extends \Asatru\Database\Model {
 
     /**
      * @param $username
+     * @return string
+     * @throws \Exception
+     */
+    public static function userJoin($username)
+    {
+        try {
+            $username = trim($username);
+            
+            if (empty($username)) {
+                throw new \Exception('Empty names are not allowed.');
+            }
+
+            if (Filter::check($username, 'username')) {
+                throw new \Exception('The given name is not allowed.');
+            }
+
+            if (!static::isNameAvailable($username)) {
+                throw new \Exception('Your name is already taken. Please try a different name.');
+            }
+
+            $token = Utils::generateToken();
+
+            $prevname = static::raw('SELECT username FROM `@THIS` WHERE token <> ? AND username = ? ORDER BY id DESC LIMIT 1', [$token, $username])->first();
+
+            static::raw('INSERT INTO `@THIS` (token, username, team, message) VALUES(?, ?, ?, ?)', [
+                $token, $username, 'spec', '#UserJoin'
+            ]);
+            
+            if ($prevname) {
+                 static::raw('INSERT INTO `@THIS` (token, username, team, message) VALUES(?, ?, ?, ?)', [
+                    $token, $username, 'spec', '#UserNameReclaim'
+                ]);  
+            }
+
+            return $token;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
+     * @param $token
+     * @param $username
      * @param $team
      * @param $message
      * @return void
      * @throws \Exception
      */
-    public static function addMessage($username, $team, $message)
+    public static function addMessage($token, $username, $team, $message)
     {
         try {
             $username = trim($username);
-            $token = Utils::generateToken($username);
 
+            if (!static::isValidToken($token)) {
+                throw new \Exception('Invalid token provided.');
+            }
+  
             if (empty($username)) {
                 throw new \Exception('Empty names are not allowed.');
+            }
+
+            if (!static::isNameAvailable($username, $token)) {
+                throw new \Exception('Your name is already taken. Please try a different name.');
             }
 
             if (Filter::check($username, 'username')) {
@@ -52,10 +102,6 @@ class Chat extends \Asatru\Database\Model {
 
             if (Filter::check($message, 'message')) {
                 throw new \Exception('Your message contains unwanted tokens.');
-            }
-
-            if (!static::isNameAvailable($username, $token)) {
-                throw new \Exception('Your name is already taken. Please try again later.');
             }
 
             $prior = static::raw('SELECT * FROM `@THIS` WHERE token = ? ORDER BY id DESC LIMIT 1 ', [$token])->first();
@@ -98,6 +144,22 @@ class Chat extends \Asatru\Database\Model {
     }
 
     /**
+     * @param $token
+     * @return bool
+     * @throws \Exception
+     */
+    public static function isValidToken($token)
+    {
+        try {
+            $result = static::raw('SELECT * FROM `@THIS` WHERE token = ? LIMIT 1', [$token])->first();
+            
+            return $result !== null;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
      * @param $username
      * @param $excltok
      * @return bool
@@ -111,11 +173,11 @@ class Chat extends \Asatru\Database\Model {
             }
 
             if ((is_string($excltok)) && (!empty($excltok))) {
-                $namecount = static::raw('SELECT COUNT(*) AS `count` FROM `@THIS` WHERE username = ? AND token <> ?', [
+                $namecount = static::raw('SELECT COUNT(*) AS `count` FROM `@THIS` WHERE username = ? AND token <> ? AND created_at > NOW() - INTERVAL ' . env('APP_NAMERESERVETIME') . ' HOUR ORDER BY id DESC', [
                     $username, $excltok
                 ])->first()->get('count');
             } else {
-                $namecount = static::raw('SELECT COUNT(*) AS `count` FROM `@THIS` WHERE username = ?', [
+                $namecount = static::raw('SELECT COUNT(*) AS `count` FROM `@THIS` WHERE username = ? AND created_at > NOW() - INTERVAL ' . env('APP_NAMERESERVETIME') . ' HOUR ORDER BY id DESC', [
                     $username
                 ])->first()->get('count');
             }
@@ -135,9 +197,9 @@ class Chat extends \Asatru\Database\Model {
         try {
             $result = [];
 
-            $items = static::raw('SELECT DISTINCT token FROM `@THIS` WHERE token <> ?', [self::SYSTEM_TOKEN]);
+            $items = static::raw('SELECT DISTINCT token FROM `@THIS` WHERE token <> ? AND created_at > NOW() - INTERVAL ' . env('APP_NAMERESERVETIME') . ' HOUR ORDER BY id DESC', [self::SYSTEM_TOKEN]);
             foreach ($items as $item) {
-                $infos = static::raw('SELECT username, team FROM `@THIS` WHERE token = ? ORDER BY id DESC LIMIT 1', [$item->get('token')])->first();
+                $infos = static::raw('SELECT * FROM `@THIS` WHERE token = ? ORDER BY id DESC LIMIT 1', [$item->get('token')])->first();
 
                 $result[] = [
                     'name' => $infos->get('username'),
@@ -158,7 +220,7 @@ class Chat extends \Asatru\Database\Model {
     public static function getOnlineCount()
     {
         try {
-            $item = static::raw('SELECT COUNT(DISTINCT token) AS count FROM `@THIS` WHERE token <> ?', [self::SYSTEM_TOKEN])->first();
+            $item = static::raw('SELECT COUNT(DISTINCT token) AS count FROM `@THIS` WHERE token <> ? AND created_at > NOW() - INTERVAL ' . env('APP_NAMERESERVETIME') . ' HOUR', [self::SYSTEM_TOKEN])->first();
             if ($item) {
                 return (int)$item->get('count');
             }
@@ -176,7 +238,7 @@ class Chat extends \Asatru\Database\Model {
     public static function clearOldMessages()
     {
         try {
-            static::raw('DELETE FROM `@THIS` WHERE created_at < NOW() - INTERVAL 1 DAY');
+            static::raw('DELETE FROM `@THIS` WHERE created_at < NOW() - INTERVAL ' . env('APP_NAMERESERVETIME') . ' HOUR');
         } catch (\Exception $e) {
             throw $e;
         }

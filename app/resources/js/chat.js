@@ -7,6 +7,8 @@ import './../sass/app.scss';
 window.axios = require('axios');
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
+window.chatSessionToken = null;
+
 window.chatFetchDelay = 10000;
 window.chatOnlineDelay = 10000;
 window.lastMessageId = null;
@@ -123,6 +125,27 @@ window.radioCommands = [
     }
 ];
 
+window.getCookieValue = function (name, def = null) {
+    let cookies = document.cookie.split(';');
+
+    for (let i = 0; i < cookies.length; i++) {
+        if (cookies[i].indexOf(name) !== -1) {
+            return cookies[i].substr(cookies[i].indexOf('=') + 1);
+        }
+    }
+
+    return def;
+};
+
+window.setCookieValue = function(name, value) {
+    let expDate = new Date(Date.now() + 1000 * 60 * 60 * 24);
+    document.cookie = name + '=' + value + '; path=/; expires=' + expDate.toUTCString() + ';';
+};
+
+window.removeCookie = function(name) {
+    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+};
+
 window.ajaxRequest = function(method, url, data = {}, successfunc = function(data){}, finalfunc = function(){}, config = {}) {
     let func = window.axios.get;
     if (method == 'post') {
@@ -144,6 +167,19 @@ window.ajaxRequest = function(method, url, data = {}, successfunc = function(dat
                 finalfunc();
             }
         );
+};
+
+window.joinChatServer = function(username, cb = function(result) {}) {
+    window.ajaxRequest('post', window.chatServerHost + '/chat/join', { username: username }, function(response) {
+        if (response.code == 200) {
+            window.chatSessionToken = response.token;
+            window.setCookieValue('chat_session', response.token);
+
+            cb({ code: 200, msg: 'success' });
+        } else {
+            cb({ code: response.code, msg: response.msg });
+        }
+    });
 };
 
 window.addChatMessage = function(user, message, team, style) {
@@ -229,7 +265,7 @@ window.addNoticeMessage = function(message, style = 'chat-style-notice') {
 };
 
 window.netChatMessage = function(user, team, msg) {
-    window.ajaxRequest('post', window.chatServerHost + '/chat/message', { username: user, team: team, message: msg }, function(response) {
+    window.ajaxRequest('post', window.chatServerHost + '/chat/message', { token: window.chatSessionToken, username: user, team: team, message: msg }, function(response) {
         if (response.code == 200) {
             window.fetchMessages();
         } else {
@@ -252,7 +288,18 @@ window.chatMessage = function() {
         return;
     }
 
-    window.netChatMessage(user, team, msg);
+    if (window.chatSessionToken === null) {
+        window.joinChatServer(window.chatterName, function(result) {
+            if (result.code == 200) {
+                window.netChatMessage(user, team, msg);
+            } else {
+                window.removeCookie('chat_session');
+                window.addNoticeMessage(result.msg);
+            }
+        });
+    } else {
+        window.netChatMessage(user, team, msg);
+    }
 };
 
 window.validateMessage = function(msg) {
@@ -276,7 +323,17 @@ window.fetchMessages = function() {
                 response.messages.forEach(function(msg) {
                     if (window.validateMessage(msg)) {
                         if (msg.context === 'user') {
-                            window.addChatMessage(msg.username, { content: msg.message, date: msg.date }, msg.team, 'chat-style-' + msg.team);
+                            if (msg.message.indexOf('#') === 0) {
+                                if (msg.message === '#UserJoin') {
+                                    window.addNoticeMessage(msg.username + ' has joined the chat.');
+                                } else if (msg.message === '#UserNameReclaim') {
+                                    window.addNoticeMessage('The username ' + msg.username + ' has now been reclaimed.');
+                                } else {
+                                    window.addNoticeMessage(msg.message);
+                                }
+                            } else {
+                                window.addChatMessage(msg.username, { content: msg.message, date: msg.date }, msg.team, 'chat-style-' + msg.team);
+                            }
                         } else {
                             window.addNoticeMessage(msg.message);
                         }
@@ -616,6 +673,8 @@ document.addEventListener('DOMContentLoaded', function() {
     window.soundEnable = localStorage.getItem('s_enable');
     window.showTimestamps = localStorage.getItem('cl_timestamps');
 
+    window.chatSessionToken = window.getCookieValue('chat_session');
+
     if (window.chatterName !== null) {
         document.querySelector('.saytext-chat-actions-settings').children[0].value = window.chatterName;
     }
@@ -650,6 +709,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (window.chatServerInfo.sv_name.length > 0) { window.addNoticeMessage(window.chatServerInfo.sv_name); }
     if (window.chatServerInfo.sv_topic.html.length > 0) { window.addNoticeMessage(window.chatServerInfo.sv_topic.html); }
+
+    if ((window.chatterName !== null) && (window.chatSessionToken === null)) {
+        window.joinChatServer(window.chatterName, function(result) {
+            if (result.code != 200) {
+                window.addNoticeMessage(result.msg);
+            }
+        });
+    }
 
     const rndnum = window.random(0, window.welcomeMessages.length - 1);
     window.addNoticeMessage(window.welcomeMessages[rndnum].message);

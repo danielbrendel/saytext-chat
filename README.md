@@ -32,7 +32,7 @@
 
 ## Description
 
-SayText Chat is a simple self-hostable retro chat app that revives the feeling of playing oldschool CS again. Likewise to oldschool chat platforms, the system works without logins/accounts. If someone claims a username, it will remain claimed until the last chat message by that user is cleared. To automatically clear message history, use the associated cronjob. The backend and frontend are able to work decoupled, so you can either connect to a different remote host or chat locally.
+SayText Chat is a simple self-hostable retro chat app that revives the feeling of playing oldschool CS again. Likewise to oldschool chat platforms, the system works without logins/accounts. If someone claims a username, the name will remain claimed for a specified amount of time. The backend and frontend are able to work decoupled, so you can either connect to a different remote host or chat locally.
 
 ## Features
 
@@ -118,7 +118,7 @@ The recommended way to install the project is using Docker.
 
 5. The app should now be available on [http://localhost:8080](http://localhost:8080).
 
-You should also set up a cronjob that performs a request on the following endpoint in order to clear messages older than one day. It is suggested to execute this cronjob once per day.
+You should also set up a cronjob that performs a request on the following endpoint in order to clear messages older than specified via `APP_NAMERESERVETIME`.
 
 ```
 POST /chat/clear
@@ -153,6 +153,7 @@ This section covers all available app settings with default values.
 | APP_DELAY_ONLINE  | Duration in milliseconds when to check for amount of people online  | 10000 |
 | APP_RESOURCEHOST  | Set the resource provider URL for docker deployment  | "https://resources.saytextchat.com" |
 | APP_SERVERLISTHOST | Set this if you want your server to be added to a global list | "https://www.saytextchat.com" |
+| APP_NAMERESERVETIME | Specifies how long a claimed username is reserved in hours | 24 |
 | APP_SERVERONLY | If set to true, the app functions as a server host only | false |
 | APP_TOKENFILTERS | Set regular expressions to be added to the filter table (docker only) | "" |
 | APP_ENABLEPWA | Specify whether PWA feature shall be enabled or not | false |

@@ -20,6 +20,7 @@ return [
     array('/connect', 'GET', 'index@connect'),
     array('/browser', 'GET', 'index@browser'),
     array('/chat', 'GET', 'chat@index'),
+    array('/chat/join', 'ANY', 'chat@join'),
     array('/chat/message', 'ANY', 'chat@message'),
     array('/chat/fetch', 'ANY', 'chat@fetch'),
     array('/chat/online', 'ANY', 'chat@online'),

@@ -42,7 +42,7 @@
 						</div>
 
 						@if (!env('APP_SERVERONLY', false))
-						<div class="saytext-chat-options-item" onclick="location.href = window.location.origin;">
+						<div class="saytext-chat-options-item" onclick="window.removeCookie('chat_session'); location.href = window.location.origin;">
 							<img id="saytext-chat-option-exit" src="{{ asset('img/icons/exit.png') }}" alt="icon"/>
 						</div>
 						@endif

@@ -55,6 +55,31 @@ class ChatController extends BaseController {
 	}
 
     /**
+	 * Handles URL: /chat/join
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\JsonHandler
+	 */
+	public function join($request)
+	{
+		try {
+            $username = $request->params()->query('username');
+
+            $token = Chat::userJoin($username);
+
+            return json([
+                'code' => 200,
+                'token' => $token
+            ]);
+        } catch (\Exception $e) {
+            return json([
+                'code' => 500,
+                'msg' => $e->getMessage()
+            ]);
+        }
+	}
+
+    /**
 	 * Handles URL: /chat/message
 	 * 
 	 * @param Asatru\Controller\ControllerArg $request
@@ -63,11 +88,12 @@ class ChatController extends BaseController {
 	public function message($request)
 	{
 		try {
+            $token = $request->params()->query('token');
             $username = $request->params()->query('username');
             $team = $request->params()->query('team');
             $message = $request->params()->query('message');
 
-            Chat::addMessage($username, $team, $message);
+            Chat::addMessage($token, $username, $team, $message);
 
             return json([
                 'code' => 200
