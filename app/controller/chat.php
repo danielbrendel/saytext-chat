@@ -13,19 +13,7 @@ class ChatController extends BaseController {
 	 */
     public function __construct()
     {
-        $method = $_SERVER['REQUEST_METHOD'];
-
-        header('Access-Control-Allow-Origin: *');
-        header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-
-        if (isset($_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS'])) {
-            header('Access-Control-Allow-Headers: ' . $_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']);
-        }
-
-        if ($method === 'OPTIONS') {
-		    http_response_code(200);
-            exit();
-        }
+        parent::enable_cors();
     }
 
     /**
@@ -41,12 +29,14 @@ class ChatController extends BaseController {
 		$userteam = $request->params()->query('team', '');
 
 		if ((!empty($username)) && (!Chat::isNameAvailable($username))) {
-			$username = $username . '-' . substr(md5(random_bytes(55) . date('Y-m-d H:i:s')), 0, 10);
+			$username = $username . '-' . substr(md5(random_bytes(55)), 0, 10);
 		}
 
 		$smileys = Cache::remember('smileys.list', 3000, function() {
 			return json_encode(Utils::getSmileyList());
 		});
+
+        $serverhost = Utils::formatServerHost($serverhost);
 
         if (empty($serverhost)) {
             $serverinfo = Utils::array2object(Utils::getServerInfo());
@@ -78,8 +68,6 @@ class ChatController extends BaseController {
             $message = $request->params()->query('message');
 
             Chat::addMessage($username, $team, $message);
-
-            Activity::hit();
 
             return json([
                 'code' => 200
@@ -116,8 +104,6 @@ class ChatController extends BaseController {
                 ];
             }
 
-            Activity::hit();
-
             return json([
                 'code' => 200,
                 'messages' => $result
@@ -139,9 +125,7 @@ class ChatController extends BaseController {
 	public function online($request)
 	{
 		try {
-            $count = Activity::online();
-
-            Activity::hit();
+            $count = Chat::getOnlineCount();
 
             return json([
                 'code' => 200,
@@ -164,9 +148,7 @@ class ChatController extends BaseController {
 	public function users($request)
 	{
 		try {
-            $users = Activity::users();
-
-            Activity::hit();
+            $users = Chat::getOnlineUsers();
 
             return json([
                 'code' => 200,

@@ -6,25 +6,12 @@
 	            <div>{{ env('APP_DESCRIPTION') }}</div>
             </div>
 
-            <div class="saytext-chat-index-preview">
-                <img src="{{ asset('img/preview.png') }}" alt="preview"/>
+            <div class="saytext-chat-index-settings">
+                <p>Enter your default username</p>
+                <input class="chat-input-element" type="text" onchange="localStorage.setItem('cl_name', this.value);" placeholder="Enter your username here..."/>
             </div>
 
-            <div class="saytext-chat-menu">
-                <div class="saytext-chat-menu-item">
-                    <a href="{{ url('/chat') }}">Chat locally</a>
-                </div>
-
-                <div class="saytext-chat-menu-item">
-                    <a href="{{ url('/connect') }}">Connect...</a>
-                </div>
-
-                <div class="saytext-chat-menu-item">
-                    <a href="{{ url('/browser') }}">Browse servers</a>
-                </div>
-            </div>
-
-            <div class="saytext-chat-info">&copy; 2026 - {{ date('Y') }} by {{ env('APP_AUTHOR') }}</div>
+            @include('comps/_all.php')
 		</div>
 	</div>
 </div>

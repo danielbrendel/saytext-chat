@@ -148,6 +148,36 @@ class Utils {
     }
 
     /**
+     * @param $host
+     * @return string
+     */
+    public static function formatServerHost($host)
+    {
+        if (empty($host)) {
+            return '';
+        }
+
+        if (strpos($host, 'https://') !== 0) {
+            $host = 'https://' . $host;
+        }
+
+        if (substr($host, -1, 1) === '/') {
+            $host = substr($host, 0, strlen($host) - 1);
+        }
+
+        return $host;
+    }
+
+    /**
+     * @param $username
+     * @return string
+     */
+    public static function generateToken($username)
+    {
+        return md5($username);
+    }
+
+    /**
      * @param array $arr
      * @return object
      */

@@ -26,7 +26,7 @@
 		{%content%}
 
 		<script>
-			@if (env('APP_ENABLEPWA'))
+			@if (env('APP_ENABLEPWA', false))
 			window.onload = function() {
                 if ('serviceWorker' in navigator) {
                     navigator.serviceWorker.register('./serviceworker.js', { scope: '/' })

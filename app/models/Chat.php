@@ -29,7 +29,7 @@ class Chat extends \Asatru\Database\Model {
     public static function addMessage($username, $team, $message)
     {
         try {
-            $token = md5(session_id());
+            $token = Utils::generateToken();
             $username = trim($username);
 
             if (empty($username)) {
@@ -119,6 +119,47 @@ class Chat extends \Asatru\Database\Model {
             }
             
             return (!($namecount > 0));
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
+     * @return array
+     * @throws \Exception
+     */
+    public static function getOnlineUsers()
+    {
+        try {
+            $result = [];
+
+            $items = static::raw('SELECT DISTINCT token, username, team FROM `@THIS`');
+            foreach ($items as $item) {
+                $result[] = [
+                    'name' => $item->get('username'),
+                    'team' => $item->get('team')
+                ];
+            }
+
+            return $result;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
+     * @return int
+     * @throws \Exception
+     */
+    public static function getOnlineCount()
+    {
+        try {
+            $item = static::raw('SELECT COUNT(DISTINCT token) AS count FROM `@THIS`')->first();
+            if ($item) {
+                return (int)$item->get('count');
+            }
+
+            return 0;
         } catch (\Exception $e) {
             throw $e;
         }

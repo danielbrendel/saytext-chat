@@ -8,7 +8,7 @@ class Activity extends \Asatru\Database\Model {
     public static function hit()
     {
         try {
-            $token = md5($_SERVER['REMOTE_ADDR']);
+            $token = Utils::generateToken();
 
             $exists = static::raw('SELECT * FROM `@THIS` WHERE token = ?', [$token])->first();
             if (!$exists) {

@@ -26,7 +26,7 @@
 		{%content%}
 
 		<script>
-			@if (env('APP_ENABLEPWA'))
+			@if (env('APP_ENABLEPWA', false))
 			window.onload = function() {
                 if ('serviceWorker' in navigator) {
                     navigator.serviceWorker.register('./serviceworker.js', { scope: '/' })
@@ -40,9 +40,7 @@
             };
 			@endif
 
-			document.addEventListener('DOMContentLoaded', function() {
-				
-			});
+			window.mainMenuIndex = {{ (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) === '/') ? 'true' : 'false' }};
 		</script>
 		<script src="{{ asset('js/app.js', true) }}"></script>
 	</body>

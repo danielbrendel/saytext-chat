@@ -320,17 +320,40 @@ body {
     font-size: 1.5em;
 }
 
-.saytext-chat-index-preview {
+.saytext-chat-index-settings {
     position: relative;
     text-align: center;
-    top: 50%;
-    transform: translateY(-90%);
+    color: #ffd000;
+    font-family: "Courier Prime", "Courier New", monospace;
+    font-size: 1.2em;
+    top: 30%;
 }
 
-.saytext-chat-index-preview img {
-    width: 512px;
-    height: 253px;
-    box-shadow: 2px 2px 2px 0 rgba(0, 0, 0, 0.5);
+.saytext-chat-index-settings input {
+    width: 300px;
+}
+
+.saytext-chat-connect-serverhost {
+    position: relative;
+    text-align: center;
+    color: #ffd000;
+    font-family: "Courier Prime", "Courier New", monospace;
+    font-size: 1.2em;
+    top: 30%;
+}
+
+.saytext-chat-connect-serverhost input {
+    width: 300px;
+}
+
+.saytext-chat-connect-serverhost button {
+    position: relative;
+    padding-left: 20px;
+    padding-right: 20px;
+    height: 26.5px;
+    background-color: rgba(62, 70, 55, 0.55);
+    color: #ffd000;
+    font-family: "Courier Prime", "Courier New", monospace;
 }
 
 .saytext-chat-menu {
@@ -361,6 +384,7 @@ body {
 }
 
 .saytext-chat-menu-item a:hover {
+    background-color: rgba(62, 70, 55, 0.75);
     color: #ffde4c;
     text-decoration: none;
 }

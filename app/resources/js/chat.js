@@ -1,5 +1,5 @@
 /*
-    app.js
+    chat.js
 */
 
 import './../sass/app.scss';
@@ -253,19 +253,19 @@ window.fetchMessages = function() {
         if (response.code == 200) {
             if (response.messages.length > 0) {
                 response.messages.forEach(function(msg) {
-                    if (msg.context === 'user') {
-                        if (window.validateMessage(msg)) {
+                    if (window.validateMessage(msg)) {
+                        if (msg.context === 'user') {
                             window.addChatMessage(msg.username, { content: msg.message, date: msg.date }, msg.team, 'chat-style-' + msg.team);
+                        } else {
+                            window.addNoticeMessage(msg.message);
                         }
-                    } else {
-                        window.addNoticeMessage(msg.message);
                     }
                 });
 
                 window.lastMessageId = response.messages[response.messages.length - 1].id;
             }
         } else {
-            //window.addNoticeMessage('Error: ' + response.msg);
+            console.error(response.msg);
         }
     });
 }
