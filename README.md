@@ -41,6 +41,7 @@ SayText Chat is a simple self-hostable retro chat app that revives the feeling o
 - Send speech commands
 - Send leetspeak text
 - Send smileys
+- Audio words
 - Mention users via `@` prefix
 - Switch teams (CT, T, SPEC)
 - View online count
@@ -172,6 +173,10 @@ You can specify the following BBCodes for the server topic
 | Strikethrough | Make an expression appear striked-through  | [s]This text is striked-through[/s] |
 | Color (hex) | Colorize an expression using hex codes  | [color=#00f203]This text is colored[/color] |
 | Color (RGB) | Colorize an expression using RGB values  | [color=rgb(100, 50, 230)]This text is colored[/color] |
+
+## Audio words
+
+Audio words are text messages with only a single word. If there is an audio file (WAV) available in the `snd/chat` asset folder, then it will be played. This can be funny in certain situations when a specific sound file matches the current mood of the chat.
 
 ## License
 

@@ -186,13 +186,34 @@ window.addChatMessage = function(user, message, team, style) {
     let msg = document.createElement('div');
     msg.classList.add(style);
     if (highlight) msg.classList.add('chat-style-highlight');
-    msg.innerHTML= ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ': ' + window.replaceSmileyCodes(message.content);
+    if (message.content.indexOf('/me ') === 0) {
+        msg.classList.add('chat-style-acting');
+        msg.innerHTML= ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ' ' + window.replaceSmileyCodes(message.content.substr(4));
+    } else {
+        msg.innerHTML= ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ': ' + window.replaceSmileyCodes(message.content);
+    }
     chat.appendChild(msg);
 
     chat.scrollTop = chat.scrollHeight;
 
     if (highlight) {
         window.playAudio('notification.wav');
+    }
+
+    if ((window.checkValidAudioWord(message.content)) && (window.lastMessageId !== null)) {
+        setTimeout(function() {
+            const xhr = new XMLHttpRequest();
+
+            xhr.open('HEAD', window.location.origin + '/snd/chat/' + message.content + '.wav', true);
+            
+            xhr.onreadystatechange = function () {
+                if ((xhr.readyState === 4) && (xhr.status === 200)) {
+                    window.playAudio('chat/' + message.content + '.wav');
+                }
+            };
+
+            xhr.send();
+        }, 10);
     }
 };
 
@@ -334,6 +355,10 @@ window.listRadioCommands = function() {
 };
 
 window.speakText = function(text) {
+    if (!window.soundEnable) {
+        return;
+    }
+
     const words = text.split(' ');
     window.spkSoundList = [];
 
@@ -579,6 +604,10 @@ window.bindActionItemSounds = function() {
             window.playAudio('click.wav');
         });
     }
+};
+
+window.checkValidAudioWord = function(text) {
+  return /^[a-zA-Z]+$/.test(text);
 };
 
 document.addEventListener('DOMContentLoaded', function() {

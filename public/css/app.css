@@ -214,6 +214,10 @@ body {
   border-radius: 2px;
 }
 
+.chat-style-acting {
+  font-weight: bold;
+}
+
 .saytext-chat-actions {
   position: absolute;
   bottom: 0;
