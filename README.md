@@ -4,7 +4,7 @@
 
 <p align="center">
     Chat like you're playing CS 1.6 again<br/>
-    (C) 2026 by Daniel Brendel<br/>
+    (C) 2026 - 2027 by Daniel Brendel<br/>
     <a href="https://www.danielbrendel.com">www.danielbrendel.com</a>
 </p>
 

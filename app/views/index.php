@@ -51,7 +51,7 @@
 					<div class="saytext-chat-actions-settings">
 						<input class="chat-input-element" type="text" placeholder="Choose your name" onchange="localStorage.setItem('cl_name', this.value);" value="{{ ($username ?? '') }}"/>
 
-						<select class="chat-input-element" title="Choose a team" onchange="localStorage.setItem('cl_team', this.value);">
+						<select class="chat-input-element chat-team-selection" title="Choose a team" onchange="localStorage.setItem('cl_team', this.value);">
 							<option value="spec" {{ (((empty($userteam)) || ($userteam === 'spec')) ? 'selected' : '') }}>Spectator</option>
 							<option value="t" {{ (($userteam === 't') ? 'selected' : '') }}>Terrorists</option>
 							<option value="ct" {{ (($userteam === 'ct') ? 'selected' : '') }}>Counter-Terrorists</option>

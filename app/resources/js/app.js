@@ -575,6 +575,13 @@ window.bindActionItemSounds = function() {
             });
         });
     }
+
+    let teamSelection = document.querySelector('.chat-team-selection');
+    if (teamSelection) {
+        teamSelection.addEventListener('click', function() {
+            window.playAudio('click.wav');
+        });
+    }
 };
 
 document.addEventListener('DOMContentLoaded', function() {
