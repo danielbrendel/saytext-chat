@@ -38,6 +38,21 @@ class IndexController extends BaseController {
 	}
 
 	/**
+	 * Handles URL: /settings
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\ViewHandler|Asatru\View\RedirectHandler
+	 */
+	public function settings($request)
+	{
+		if (env('APP_SERVERONLY', false)) {
+			return redirect('/chat');
+		}
+
+		return parent::view(['content', 'settings']);
+	}
+
+	/**
 	 * Handles URL: /connect
 	 * 
 	 * @param Asatru\Controller\ControllerArg $request

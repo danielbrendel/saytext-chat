@@ -6,12 +6,15 @@
 	            <div>{{ env('APP_DESCRIPTION') }}</div>
             </div>
 
-            <div class="saytext-chat-index-settings">
-                <p>Enter your default username</p>
-                <input class="chat-input-element" type="text" onchange="localStorage.setItem('cl_name', this.value);" placeholder="Enter your username here..."/>
-            </div>
+            <div class="saytext-chat-index-news"></div>
 
             @include('comps/_all.php')
 		</div>
 	</div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        window.fetchNews(document.querySelector('.saytext-chat-index-news'));
+    });
+</script>

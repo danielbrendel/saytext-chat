@@ -17,6 +17,7 @@
 
 return [
     array('/', 'GET', 'index@index'),
+    array('/settings', 'GET', 'index@settings'),
     array('/connect', 'GET', 'index@connect'),
     array('/browser', 'GET', 'index@browser'),
     array('/chat', 'GET', 'chat@index'),
