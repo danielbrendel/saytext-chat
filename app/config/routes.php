@@ -17,6 +17,9 @@
 
 return [
     array('/', 'GET', 'index@index'),
+    array('/connect', 'GET', 'index@connect'),
+    array('/browser', 'GET', 'index@browser'),
+    array('/chat', 'GET', 'chat@index'),
     array('/chat/message', 'POST', 'chat@message'),
     array('/chat/fetch', 'POST', 'chat@fetch'),
     array('/chat/online', 'ANY', 'chat@online'),

@@ -11,7 +11,6 @@
  */
 class IndexController extends BaseController {
 	const INDEX_LAYOUT = 'layout';
-	const MAX_BACKGROUNDS = 10;
 
 	/**
 	 * Perform base initialization
@@ -31,22 +30,28 @@ class IndexController extends BaseController {
 	 */
 	public function index($request)
 	{
-		$username = $request->params()->query('username', '');
-		$userteam = $request->params()->query('team', '');
+		return parent::view(['content', 'index']);
+	}
 
-		if ((!empty($username)) && (!Chat::isNameAvailable($username))) {
-			$username = $username . '-' . substr(md5(random_bytes(55) . date('Y-m-d H:i:s')), 0, 10);
-		}
+	/**
+	 * Handles URL: /connect
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\ViewHandler
+	 */
+	public function connect($request)
+	{
+		return parent::view(['content', 'connect']);
+	}
 
-		$smileys = Cache::remember('smileys.list', 3000, function() {
-			return json_encode(Utils::getSmileyList());
-		});
-
-		return parent::view(['content', 'index'], [
-			'max_backgrounds' => self::MAX_BACKGROUNDS,
-			'username' => $username,
-			'userteam' => $userteam,
-			'smileys' => $smileys
-		]);
+	/**
+	 * Handles URL: /browser
+	 * 
+	 * @param Asatru\Controller\ControllerArg $request
+	 * @return Asatru\View\ViewHandler
+	 */
+	public function browser($request)
+	{
+		return parent::view(['content', 'browser']);
 	}
 }

@@ -36,6 +36,31 @@ class Utils {
     }
 
     /**
+     * @param $serverhost
+     * @return mixed
+     * @throws \Exception
+     */
+    public static function getRemoteInfo($serverhost)
+    {
+        try {
+            $result = static::remoteRequest($serverhost . '/api/status', [
+                'curl_opt' => [
+                    'follow_location' => true
+                ],
+                'post' => []
+            ]);
+
+            if (isset($result['data'])) {
+                return json_decode($result['data']);
+            }
+
+            return null;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    /**
      * @param $url
      * @param $params
      * @return array
@@ -57,9 +82,12 @@ class Utils {
                 curl_setopt($curl, CURLOPT_FOLLOWLOCATION, $params['curl_opt']['follow_location']);
             }
 
-            if ((isset($params['post'])) && ($params['post'])) {
+            if (isset($params['post'])) {
                 curl_setopt($curl, CURLOPT_POST, true);
-	            curl_setopt($curl, CURLOPT_POSTFIELDS, $params['post']);
+
+                if ($params['post']) {
+	                curl_setopt($curl, CURLOPT_POSTFIELDS, $params['post']);
+                }
             }
 
             if ((isset($params['header'])) && ($params['header'])) {
@@ -73,7 +101,7 @@ class Utils {
                 throw new \Exception(curl_error($curl));
             }
 
-            curl_close($curl);
+            @curl_close($curl);
 
             return [
                 'info' => $info,
@@ -117,5 +145,14 @@ class Utils {
         } catch (\Exception $e) {
             throw $e;
         }
+    }
+
+    /**
+     * @param array $arr
+     * @return object
+     */
+    public static function array2object(array $arr)
+    {
+        return json_decode(json_encode($arr));
     }
 }

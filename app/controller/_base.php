@@ -12,6 +12,11 @@ class BaseController extends Asatru\Controller\Controller {
 	protected $layout = 'layout';
 
 	/**
+	 * @var int
+	 */
+	protected const MAX_BACKGROUNDS = 10;
+
+	/**
 	 * Perform base initialization
 	 * 
 	 * @param $layout

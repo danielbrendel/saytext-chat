@@ -2,9 +2,12 @@ const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 module.exports = {
-  entry: './app/resources/js/app.js',
+  entry: {
+    app: './app/resources/js/app.js',
+    chat: './app/resources/js/chat.js'
+  },
   output: {
-    filename: 'app.js',
+    filename: '[name].js',
     path: path.resolve(__dirname, 'public/js'),
   },
   module: {
