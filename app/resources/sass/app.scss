@@ -248,7 +248,7 @@ body {
 
 .saytext-chat-options {
     position: absolute;
-    top: -42px;
+    top: -34px;
     right: 10px;
 }
 
@@ -272,11 +272,12 @@ body {
     position: absolute;
     display: none;
     right: 10px;
-    bottom: 105px;
+    bottom: 100px;
     width: 275px;
     height: 200px;
     padding: 10px;
     background-color: rgba(62, 70, 55, 0.55);
+    box-shadow: 2px 2px 2px 0 rgba(0, 0, 0, 0.5);
     border-radius: 5px;
     border: 1px solid #7c8c70;
     overflow-y: auto;
