@@ -26,10 +26,14 @@ class IndexController extends BaseController {
 	 * Handles URL: /
 	 * 
 	 * @param Asatru\Controller\ControllerArg $request
-	 * @return Asatru\View\ViewHandler
+	 * @return Asatru\View\ViewHandler|Asatru\View\RedirectHandler
 	 */
 	public function index($request)
 	{
+		if (env('APP_SERVERONLY', false)) {
+			return redirect('/chat');
+		}
+
 		return parent::view(['content', 'index']);
 	}
 
@@ -37,10 +41,14 @@ class IndexController extends BaseController {
 	 * Handles URL: /connect
 	 * 
 	 * @param Asatru\Controller\ControllerArg $request
-	 * @return Asatru\View\ViewHandler
+	 * @return Asatru\View\ViewHandler|Asatru\View\RedirectHandler
 	 */
 	public function connect($request)
 	{
+		if (env('APP_SERVERONLY', false)) {
+			return redirect('/chat');
+		}
+
 		return parent::view(['content', 'connect']);
 	}
 
@@ -48,10 +56,14 @@ class IndexController extends BaseController {
 	 * Handles URL: /browser
 	 * 
 	 * @param Asatru\Controller\ControllerArg $request
-	 * @return Asatru\View\ViewHandler
+	 * @return Asatru\View\ViewHandler|Asatru\View\RedirectHandler
 	 */
 	public function browser($request)
 	{
+		if (env('APP_SERVERONLY', false)) {
+			return redirect('/chat');
+		}
+
 		return parent::view(['content', 'browser']);
 	}
 }

@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-    Chat like you're playing CS 1.6 again<br/>
+    Chat like you're playing oldschool CS again<br/>
     (C) 2026 - 2027 by Daniel Brendel<br/>
     <a href="https://www.danielbrendel.com">www.danielbrendel.com</a>
 </p>
@@ -32,7 +32,7 @@
 
 ## Description
 
-SayText Chat is a simple self-hostable retro chat app that revives the feeling of playing oldschool CS 1.6. It works without logins, hence usernames are related to the clients' session token. If someone claimed a username, it will remain claimed until the last chat message by that user is cleared. To automatically clear message history, use the associated cronjob.
+SayText Chat is a simple self-hostable retro chat app that revives the feeling of playing oldschool CS again. Likewise to oldschool chat platforms, the system works without logins/accounts. If someone claims a username, it will remain claimed until the last chat message by that user is cleared. To automatically clear message history, use the associated cronjob. The backend and frontend are able to work decoupled, so you can either connect to a different remote host or chat locally.
 
 ## Features
 
@@ -49,6 +49,7 @@ SayText Chat is a simple self-hostable retro chat app that revives the feeling o
 - Switch backgrounds
 - API endpoint
 - Serverlist adding
+- Decoupled backend and frontend
 - Responsive design
 - Progressive Web App
 - Basic docker setup
@@ -151,6 +152,7 @@ This section covers all available app settings with default values.
 | APP_DELAY_ONLINE  | Duration in milliseconds when to check for amount of people online  | 10000 |
 | APP_RESOURCEHOST  | Set the resource provider URL for docker deployment  | "https://resources.saytextchat.com" |
 | APP_SERVERLISTHOST | Set this if you want your server to be added to a global list | "https://www.saytextchat.com" |
+| APP_SERVERONLY | If set to true, the app functions as a server host only | false |
 | APP_TOKENFILTERS | Set regular expressions to be added to the filter table (docker only) | "" |
 | APP_ENABLEPWA | Specify whether PWA feature shall be enabled or not | false |
 | APP_DEBUG  | Enable or disable app debug mode  | true |

@@ -41,6 +41,7 @@
 			@endif
 
 			window.mainMenuIndex = {{ (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) === '/') ? 'true' : 'false' }};
+			window.serverHostOnly = {{ (env('APP_SERVERONLY', false)) ? 'true' : 'false' }};
 		</script>
 		<script src="{{ asset('js/app.js', true) }}"></script>
 	</body>

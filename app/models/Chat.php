@@ -1,6 +1,8 @@
 <?php
 
 class Chat extends \Asatru\Database\Model {
+    const SYSTEM_TOKEN = 'system';
+
     /**
      * @param $from
      * @return mixed
@@ -29,8 +31,8 @@ class Chat extends \Asatru\Database\Model {
     public static function addMessage($username, $team, $message)
     {
         try {
-            $token = Utils::generateToken();
             $username = trim($username);
+            $token = Utils::generateToken($username);
 
             if (empty($username)) {
                 throw new \Exception('Empty names are not allowed.');
@@ -133,11 +135,13 @@ class Chat extends \Asatru\Database\Model {
         try {
             $result = [];
 
-            $items = static::raw('SELECT DISTINCT token, username, team FROM `@THIS`');
+            $items = static::raw('SELECT DISTINCT token FROM `@THIS` WHERE token <> ?', [self::SYSTEM_TOKEN]);
             foreach ($items as $item) {
+                $infos = static::raw('SELECT username, team FROM `@THIS` WHERE token = ? ORDER BY id DESC LIMIT 1', [$item->get('token')])->first();
+
                 $result[] = [
-                    'name' => $item->get('username'),
-                    'team' => $item->get('team')
+                    'name' => $infos->get('username'),
+                    'team' => $infos->get('team')
                 ];
             }
 
@@ -154,7 +158,7 @@ class Chat extends \Asatru\Database\Model {
     public static function getOnlineCount()
     {
         try {
-            $item = static::raw('SELECT COUNT(DISTINCT token) AS count FROM `@THIS`')->first();
+            $item = static::raw('SELECT COUNT(DISTINCT token) AS count FROM `@THIS` WHERE token <> ?', [self::SYSTEM_TOKEN])->first();
             if ($item) {
                 return (int)$item->get('count');
             }

@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     window.bindMenuItemSounds();
 
-    if (!window.mainMenuIndex) {
+    if ((!window.serverHostOnly) && (!window.mainMenuIndex)) {
         window.addIndexPageLinkToMenu();
     }
 });

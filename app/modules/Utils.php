@@ -25,8 +25,8 @@ class Utils {
             }
 
             $data['users'] = [
-                'count' => Activity::online(),
-                'users' => Activity::users()
+                'count' => Chat::getOnlineCount(),
+                'users' => Chat::getOnlineUsers()
             ];
 
             return $data;

@@ -41,9 +41,11 @@
 							<img id="saytext-chat-option-sound" src="{{ asset('img/icons/sound_on.png') }}" alt="icon"/>
 						</div>
 
+						@if (!env('APP_SERVERONLY', false))
 						<div class="saytext-chat-options-item" onclick="location.href = window.location.origin;">
 							<img id="saytext-chat-option-exit" src="{{ asset('img/icons/exit.png') }}" alt="icon"/>
 						</div>
+						@endif
 					</div>
 
 					<div class="saytext-chat-actions-message">
