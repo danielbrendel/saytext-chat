@@ -3,9 +3,7 @@
 */
 
 import './../sass/app.scss';
-
-window.axios = require('axios');
-window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+import './../js/global.js';
 
 window.chatSessionToken = null;
 
@@ -124,50 +122,6 @@ window.radioCommands = [
         message: 'You take the point!'
     }
 ];
-
-window.getCookieValue = function (name, def = null) {
-    let cookies = document.cookie.split(';');
-
-    for (let i = 0; i < cookies.length; i++) {
-        if (cookies[i].indexOf(name) !== -1) {
-            return cookies[i].substr(cookies[i].indexOf('=') + 1);
-        }
-    }
-
-    return def;
-};
-
-window.setCookieValue = function(name, value) {
-    let expDate = new Date(Date.now() + 1000 * 60 * 60 * 24);
-    document.cookie = name + '=' + value + '; path=/; expires=' + expDate.toUTCString() + ';';
-};
-
-window.removeCookie = function(name) {
-    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-};
-
-window.ajaxRequest = function(method, url, data = {}, successfunc = function(data){}, finalfunc = function(){}, config = {}) {
-    let func = window.axios.get;
-    if (method == 'post') {
-        func = window.axios.post;
-    } else if (method == 'patch') {
-        func = window.axios.patch;
-    } else if (method == 'delete') {
-        func = window.axios.delete;
-    }
-
-    func(url, data, config)
-        .then(function(response){
-            successfunc(response.data);
-        })
-        .catch(function (error) {
-            console.log(error);
-        })
-        .finally(function(){
-                finalfunc();
-            }
-        );
-};
 
 window.joinChatServer = function(username, cb = function(result) {}) {
     window.ajaxRequest('post', window.chatServerHost + '/chat/join', { username: username }, function(response) {
@@ -453,17 +407,6 @@ window.speakList = function() {
     };
 
     setTimeout(cb, 10);
-};
-
-window.playAudio = function(soundfile) {
-    if (!window.soundEnable) {
-        return;
-    }
-
-    let audio = new Audio(window.chatServerHost + '/snd/' + soundfile);
-    audio.onloadeddata = function() {
-        audio.play();
-    };
 };
 
 window.switchBackground = function() {

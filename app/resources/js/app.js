@@ -2,20 +2,8 @@
     app.js
 */
 
-window.playAudio = function(soundfile) {
-    if (!window.soundEnable) {
-        return;
-    }
-
-    let audio = new Audio(window.chatServerHost + '/snd/' + soundfile);
-    audio.onloadeddata = function() {
-        audio.play();
-    };
-};
-
-window.connectServer = function(serverhost) {
-    location.href = window.location.origin + '/chat?host=' + serverhost;
-};
+import './../js/global.js';
+import './../js/server.js';
 
 window.bindMenuItemSounds = function() {
     let menuItems = document.querySelectorAll('.saytext-chat-menu-item');
@@ -37,7 +25,7 @@ window.addIndexPageLinkToMenu = function() {
     if (parentElem) {
         const childElem = document.createElement('div');
         childElem.classList.add('saytext-chat-menu-item');
-        childElem.innerHTML = '<a href="javascript:void(0);" onclick="location.href = window.location.origin;">Start</a>';
+        childElem.innerHTML = '<a href="javascript:void(0);" onclick="location.href = window.location.origin;">Home</a>';
         parentElem.insertBefore(childElem, parentElem.childNodes[0]);
     }
 };
