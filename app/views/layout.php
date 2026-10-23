@@ -59,6 +59,8 @@
 				if (window.innerWidth < 768) {
 					window.toggleUserList();
 				}
+
+				window.smileyPack = {!! ((isset($smileys)) ? $smileys : '[]') !!};
 			});
 		</script>
 		<script src="{{ asset('js/app.js', true) }}"></script>

@@ -83,4 +83,39 @@ class Utils {
             throw $e;
         }
     }
+
+    /**
+     * @return array
+     * @throws \Exception
+     */
+    public static function getSmileyList()
+    {
+        try {
+            $result = [];
+            $exts = ['png', 'jpg', 'jpeg', 'svg', 'gif'];
+            $files = scandir(public_path() . '/img/smileys');
+            
+            foreach ($files as $file) {
+                if (substr($file, 0, 1) === '.') {
+                    continue;
+                }
+
+                $ext = pathinfo($file, PATHINFO_EXTENSION);
+                if (!in_array($ext, $exts)) {
+                    continue;
+                }
+
+                $name = pathinfo($file, PATHINFO_FILENAME);
+
+                $result[] = [
+                    'code' => ':' . $name . ':',
+                    'asset' => $file
+                ];
+            }
+            
+            return $result;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
 }

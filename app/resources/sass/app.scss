@@ -139,6 +139,16 @@ body {
     font-family: 'Courier Prime', 'Courier New', monospace;
 }
 
+.saytext-chat-content div {
+    font-size: 1.05em;
+    margin-bottom: 2px;
+}
+
+.saytext-chat-content img {
+    position: relative;
+    top: 4px;
+}
+
 .chat-style-spec {
     color: #ffffff;
 }
@@ -250,4 +260,24 @@ body {
 .saytext-chat-options-item img {
     width: 25px;
     height: 25px;
+}
+
+.saytext-chat-smileys {
+    position: absolute;
+    display: none;
+    right: 10px;
+    bottom: 105px;
+    width: 275px;
+    height: 200px;
+    padding: 10px;
+    background-color: rgba(62, 70, 55, 0.55);
+    border-radius: 5px;
+    border: 1px solid #7c8c70;
+    overflow-y: auto;
+}
+
+.saytext-chat-smileys-item {
+    position: relative;
+    display: inline-block;
+    padding: 5px;
 }

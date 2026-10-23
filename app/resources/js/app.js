@@ -187,7 +187,7 @@ window.addChatMessage = function(user, message, team, style) {
     let msg = document.createElement('div');
     msg.classList.add(style);
     if (highlight) msg.classList.add('chat-style-highlight');
-    msg.innerText = ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ': ' + message.content;
+    msg.innerHTML= ((window.showTimestamps) ? '[' + message.date + ']' : '') + '[' + team.toUpperCase() + '] ' + user + ': ' + window.replaceSmileyCodes(message.content);
     chat.appendChild(msg);
 
     chat.scrollTop = chat.scrollHeight;
@@ -372,6 +372,32 @@ window.playAudio = function(soundfile) {
 window.switchBackground = function() {
     const elem = document.querySelector('.saytext-chat');
     elem.style.backgroundImage = `url('${window.location.origin}/img/backgrounds/background${window.random(1, window.chatMaxBackgrounds)}.png')`;
+};
+
+window.replaceSmileyCodes = function(content) {
+    for (let i = 0; i < window.smileyPack.length; i++) {
+        content = content.replaceAll(window.smileyPack[i].code, '<img src="' + window.location.origin + '/img/smileys/' + window.smileyPack[i].asset + '" alt="' + window.smileyPack[i].code.substr(1, window.smileyPack[i].code.length - 2) + '"/>');
+    }
+
+    return content;
+};
+
+window.toggleSmileyPopup = function() {
+    const elem = document.querySelector('.saytext-chat-smileys');
+    if (elem) {
+        if ((elem.style.display === '') || (elem.style.display === 'none')) {
+            elem.style.display = 'inherit';
+        } else {
+            elem.style.display = 'none';
+        }
+    }
+};
+
+window.appendSmileyCode = function(token) {
+    let elem = document.querySelector('.chat-input-element');
+    if (elem) {
+        elem.value += token;
+    }
 };
 
 window.localCommand = function(expression) {
