@@ -526,6 +526,39 @@ window.toggleUserList = function() {
     }
 };
 
+window.bindActionItemSounds = function() {
+    let chatOptions = document.querySelectorAll('.saytext-chat-options-item');
+    if (chatOptions) {
+        chatOptions.forEach(function(elem) {
+            elem.addEventListener('mouseover', function() {
+                window.playAudio('hover.wav');
+            });
+
+            elem.addEventListener('click', function() {
+                window.playAudio('click.wav');
+            });
+        });
+    }
+
+    let onlineIndicator = document.querySelector('.saytext-chat-online');
+    if (onlineIndicator) {
+        onlineIndicator.addEventListener('click', function() {
+            window.playAudio('toggle.wav');
+        });
+    }
+
+    let smileyItems = document.querySelectorAll('.saytext-chat-smileys-item');
+    if (smileyItems) {
+        smileyItems.forEach(function(elem) {
+            elem.children[0].addEventListener('click', function() {
+                window.appendSmileyCode(elem.children[0].dataset.smileycode);
+                window.playAudio('add.wav');
+                window.toggleSmileyPopup();
+            });
+        });
+    }
+};
+
 document.addEventListener('DOMContentLoaded', function() {
     window.chatterName = localStorage.getItem('cl_name');
     window.chatterTeam = localStorage.getItem('cl_team');
@@ -561,6 +594,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (tsIcon) {
         tsIcon.src = window.location.origin + '/img/icons/timestamps_' + ((window.showTimestamps) ? 'on' : 'off') + '.png';
     }
+
+    window.bindActionItemSounds();
 
     if (window.chatServerName.length > 0) { window.addNoticeMessage(window.chatServerName); }
     if (window.chatServerTopic.length > 0) { window.addNoticeMessage(window.chatServerTopic); }

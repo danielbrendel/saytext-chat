@@ -14,8 +14,8 @@
 				<div class="saytext-chat-smileys">
 					@if (isset($smileys))
 						@foreach (json_decode($smileys) as $smiley)
-							<div class="saytext-chat-smileys-item">
-								<a href="javascript:void(0);" onclick="window.appendSmileyCode('{{ $smiley->code }}'); window.toggleSmileyPopup();">
+							<div class="saytext-chat-smileys-item" title="{{ $smiley->code }}">
+								<a href="javascript:void(0);" data-smileycode="{{ $smiley->code }}">
 									<img src="{{ asset('img/smileys/' . $smiley->asset) }}" alt="{{ $smiley->code }}"/>
 								</a>
 							</div>
