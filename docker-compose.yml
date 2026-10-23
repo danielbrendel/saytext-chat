@@ -24,7 +24,7 @@ services:
       LOG_ENABLE: 1
       DB_HOST: db
       DB_PORT: 3306
-      DB_DATABASE: chatstrike
+      DB_DATABASE: saytextchat
       DB_USERNAME: user
       DB_PASSWORD: password
       DB_CHARSET: "utf8mb4"
@@ -36,7 +36,7 @@ services:
     restart: always
     environment:
       MARIADB_ROOT_PASSWORD: my-secret-pw
-      MARIADB_DATABASE: chatstrike
+      MARIADB_DATABASE: saytextchat
       MARIADB_USER: user
       MARIADB_PASSWORD: password
     ports:

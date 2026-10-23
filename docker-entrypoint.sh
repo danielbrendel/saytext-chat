@@ -137,6 +137,7 @@ download_assets() {
     if [ -n "$APP_RESOURCEHOST" ]; then
         install_asset_package "assets_backgrounds.zip" "img/backgrounds"
         install_asset_package "assets_icons.zip" "img/icons"
+        install_asset_package "assets_smileys.zip" "img/smileys"
         install_asset_package "assets_sounds.zip" "snd"
     fi
 }
